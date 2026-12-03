@@ -13,6 +13,7 @@
                 <div class="row mt-5">
                     <div class="col-2"></div>
                     <div class="col-8">
+                        <!-- form pa meter jugador a la cancha -->
                         <form action="/guardarAlineacion" method="post">
                             <div class="card">
                                 <div class="card-header">
@@ -22,6 +23,7 @@
                                     <input type="text" class="form-control" name="slotAlineacion" id="slot_cancha"
                                         placeholder="Posicion en cancha (ej. Portero, Extremo, DC)" required />
                                     <br />
+                                    <!-- selector de jugadores -->
                                     <select class="form-select" name="jugadorAlineacion" id="jugador_id" required>
                                         <option value="">Selecciona un jugador</option>
                                         <% jugadores.forEach((j)=> { %>
@@ -30,6 +32,7 @@
                                             <% }); %>
                                     </select>
                                     <br />
+                                    <!-- selector de formacion -->
                                     <select class="form-select" name="formacionAlineacion" id="formacion_id" required>
                                         <option value="">Selecciona una formacion</option>
                                         <% formaciones.forEach((f)=> { %>

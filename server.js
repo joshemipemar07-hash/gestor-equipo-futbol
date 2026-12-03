@@ -16,6 +16,7 @@ app.use(express.json());
 const alineacionRoutes = require('./routes/alineacion-routes');
 const jugadorRoutes = require('./routes/jugador-routes');
 const formacionRoutes = require('./routes/formacion-routes');
+const cuerpoTecnicoRoutes = require('./routes/cuerpoTecnico-routes');
 
 app.get('/', (req, res) => {
     res.redirect('/mostrarAlineacion');
@@ -24,6 +25,7 @@ app.get('/', (req, res) => {
 app.use('/', alineacionRoutes);
 app.use('/', jugadorRoutes);
 app.use('/formaciones', formacionRoutes);
+app.use('/', cuerpoTecnicoRoutes);
 
 app.listen(PORT, () => {
     console.log(`Servidor corriendo en http://localhost:${PORT}`);

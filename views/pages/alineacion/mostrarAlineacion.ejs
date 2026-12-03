@@ -16,6 +16,7 @@
                             Meter a la cancha
                         </a>
 
+                        <!-- tabla de los que estan en cancha -->
                         <div class="card mb-4">
                             <div class="card-header">
                                 <h2>En la cancha (<%= alineaciones.length %> / 11)</h2>
@@ -34,6 +35,7 @@
                                     </thead>
                                     <tbody>
                                         <% alineaciones.forEach((item)=> { %>
+                                            <!-- busco datos del jugador y la formacion pa mostrar bien -->
                                             <% const jug=jugadores.find(j=> j.id === item.jugador_id); %>
                                                 <% const form=formaciones.find(f=> f.id === item.formacion_id); %>
                                                     <tr class="align-middle">
@@ -72,6 +74,7 @@
                             </div>
                         </div>
 
+                        <!-- aca saco los que no son titular pa banca y lesionados -->
                         <div class="card">
                             <div class="card-header">
                                 <h2>Banca y lesionados</h2>

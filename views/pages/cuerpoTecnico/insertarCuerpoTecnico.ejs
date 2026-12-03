@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+
+                <h1>Modulo de Cuerpo Técnico</h1>
+
+                <div class="row mt-5">
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <form action="/cuerpo-tecnico/guardar" method="post">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>Registrar Integrante</h2>
+                                </div>
+
+                                <div class="card-body">
+                                    <input type="text" class="form-control" name="nombre" id="nombre"
+                                        placeholder="Nombre del Integrante" required />
+                                    <br />
+
+                                    <input type="text" class="form-control" name="cargo" id="cargo"
+                                        placeholder="Cargo del Integrante" required />
+                                    <br />
+
+                                    <input type="text" class="form-control" name="especialidad" id="especialidad"
+                                        placeholder="Especialidad del Integrante" required />
+                                </div>
+
+                                <div class="card-footer">
+                                    <a class="btn btn-secondary" href="/cuerpo-tecnico">
+                                        Cancelar
+                                    </a>
+
+                                    <button type="submit" class="btn btn-primary">
+                                        Guardar Integrante
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+        </div>
+    </main>
+
+    <%- include('../../secciones/footer'); %>
+</body>
+
+</html>

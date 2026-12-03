@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+
+                <h1>Modulo de Cuerpo Técnico</h1>
+
+                <div class="row mt-5">
+                    <div class="col-12">
+
+                        <a href="/cuerpo-tecnico/insertar" class="btn btn-primary mb-3">
+                            Registrar Integrante
+                        </a>
+
+                        <table class="table table-bordered table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Cargo</th>
+                                    <th>Especialidad</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <% cuerpoTecnico.forEach((miembro)=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= miembro.id %>
+                                        </td>
+                                        <td>
+                                            <%= miembro.nombre %>
+                                        </td>
+                                        <td>
+                                            <%= miembro.cargo %>
+                                        </td>
+                                        <td>
+                                            <%= miembro.especialidad %>
+                                        </td>
+
+                                        <td>
+                                            <a class="btn btn-warning btn-sm"
+                                                href="/cuerpo-tecnico/editar/<%= miembro.id %>">
+                                                Editar
+                                            </a>
+
+                                            <a class="btn btn-danger btn-sm"
+                                                href="/cuerpo-tecnico/eliminar/<%= miembro.id %>"
+                                                onclick="return confirm('¿Deseas eliminar este integrante?')">
+                                                Eliminar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <% }); %>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+        </div>
+    </main>
+
+    <%- include('../../secciones/footer'); %>
+</body>
+
+</html>

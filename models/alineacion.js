@@ -1,6 +1,6 @@
 var sequelize = require('sequelize');
 
-// modelo de la tabla alineacion para armar la cancha
+// aqui defino la tabla de alineacion pa guardar quien va en la cancha
 module.exports = (conexion) => {
     const AlineacionSchema = conexion.define('alineacion', {
         id: {

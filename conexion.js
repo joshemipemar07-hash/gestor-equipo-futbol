@@ -22,6 +22,7 @@ const conexion = new Sequelize(
 const Alineacion = require('./models/alineacion')(conexion);
 const jugador = require('./models/jugadores')(conexion);
 const Formacion = require('./models/formaciones')(conexion);
+const CuerpoTecnico = require('./models/cuerpoTecnico')(conexion);
 
 conexion.authenticate()
     .then(() => {
@@ -35,5 +36,6 @@ module.exports = {
     conexion,
     Alineacion,
     jugador,
-    Formacion
+    Formacion,
+    CuerpoTecnico
 };

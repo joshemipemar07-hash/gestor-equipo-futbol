@@ -1,48 +1,65 @@
 var router = require('express').Router();
 var { Alineacion, jugador, Formacion } = require('../conexion');
 
-// redireccion rapida desde el menu
+// manda directo a mostrar la alineacion
 router.get('/alineacion', (req, res) => {
     res.redirect('/mostrarAlineacion');
 });
 
+// trae lo de la cancha, jugadores y formaciones con .then normal
 router.get('/mostrarAlineacion', (req, res) => {
-    Promise.all([
-        Alineacion.findAll(),
-        jugador.findAll(),
-        Formacion.findAll()
-    ])
-        .then(([alineaciones, jugadores, formaciones]) => {
-            res.render('pages/alineacion/mostrarAlineacion', {
-                alineaciones,
-                jugadores,
-                formaciones,
-                cuerpoTecnico: []
-            });
+    Alineacion.findAll()
+        .then((alineaciones) => {
+            jugador.findAll()
+                .then((jugadores) => {
+                    Formacion.findAll()
+                        .then((formaciones) => {
+                            res.render('pages/alineacion/mostrarAlineacion', {
+                                alineaciones,
+                                jugadores,
+                                formaciones,
+                                cuerpoTecnico: []
+                            });
+                        })
+                        .catch((err) => {
+                            console.log('fallo al traer formaciones: ' + err);
+                            res.status(500).send('Error al cargar la alineacion');
+                        });
+                })
+                .catch((err) => {
+                    console.log('fallo al traer jugadores: ' + err);
+                    res.status(500).send('Error al cargar la alineacion');
+                });
         })
         .catch((err) => {
-            console.log('Algo fallo al cargar la alineacion: ' + err);
+            console.log('algo fallo al cargar la alineacion: ' + err);
             res.status(500).send('Error al cargar la alineacion');
         });
 });
 
+// carga los combos de jugadores y formaciones pa meter alguien a la cancha
 router.get('/insertarAlineacion', (req, res) => {
-    Promise.all([
-        jugador.findAll(),
-        Formacion.findAll()
-    ])
-        .then(([jugadores, formaciones]) => {
-            res.render('pages/alineacion/insertarAlineacion', {
-                jugadores,
-                formaciones
-            });
+    jugador.findAll()
+        .then((jugadores) => {
+            Formacion.findAll()
+                .then((formaciones) => {
+                    res.render('pages/alineacion/insertarAlineacion', {
+                        jugadores,
+                        formaciones
+                    });
+                })
+                .catch((err) => {
+                    console.log('no cargo formaciones: ' + err);
+                    res.status(500).send('Error al cargar datos para insertar');
+                });
         })
         .catch((err) => {
-            console.log('No se pudieron cargar jugadores o formaciones: ' + err);
+            console.log('no cargo jugadores: ' + err);
             res.status(500).send('Error al cargar datos para insertar');
         });
 });
 
+// guarda el jugador en su lugar de la cancha
 router.post('/guardarAlineacion', (req, res) => {
     Alineacion.create({
         slot_cancha: req.body.slotAlineacion,
@@ -50,38 +67,50 @@ router.post('/guardarAlineacion', (req, res) => {
         formacion_id: req.body.formacionAlineacion
     })
         .then(() => {
-            console.log('Listo, ya quedo en la cancha');
+            console.log('listo, ya quedo en la cancha');
             res.redirect('/mostrarAlineacion');
         })
         .catch((err) => {
-            console.log('Error al meter a la cancha: ' + err);
+            console.log('error al meter a la cancha: ' + err);
             res.status(500).send('Error al insertar en la alineacion');
         });
 });
 
+// busca el registro por id y trae jugadores y formaciones pa editar
 router.get('/buscarAlineacion/:id', (req, res) => {
-    Promise.all([
-        Alineacion.findAll({
-            where: {
-                id: req.params.id
-            }
-        }),
-        jugador.findAll(),
-        Formacion.findAll()
-    ])
-        .then(([data, jugadores, formaciones]) => {
-            res.render('pages/alineacion/modificarAlineacion', {
-                alineacion: data,
-                jugadores,
-                formaciones
-            });
+    Alineacion.findAll({
+        where: {
+            id: req.params.id
+        }
+    })
+        .then((data) => {
+            jugador.findAll()
+                .then((jugadores) => {
+                    Formacion.findAll()
+                        .then((formaciones) => {
+                            res.render('pages/alineacion/modificarAlineacion', {
+                                alineacion: data,
+                                jugadores,
+                                formaciones
+                            });
+                        })
+                        .catch((err) => {
+                            console.log('error al traer formaciones al editar: ' + err);
+                            res.status(500).send('Error al buscar en la alineacion');
+                        });
+                })
+                .catch((err) => {
+                    console.log('error al traer jugadores al editar: ' + err);
+                    res.status(500).send('Error al buscar en la alineacion');
+                });
         })
         .catch((err) => {
-            console.log('Error al buscar registro de alineacion: ' + err);
+            console.log('error al buscar alineacion: ' + err);
             res.status(500).send('Error al buscar en la alineacion');
         });
 });
 
+// actualiza los datos del jugador en la cancha
 router.post('/modificarAlineacion', (req, res) => {
     const id = req.body.idAlineacion;
     const datosModificados = {
@@ -96,15 +125,16 @@ router.post('/modificarAlineacion', (req, res) => {
         }
     })
         .then(() => {
-            console.log('Cambios guardados en alineacion');
+            console.log('cambios guardados');
             res.redirect('/mostrarAlineacion');
         })
         .catch((err) => {
-            console.log('Error al actualizar alineacion: ' + err);
+            console.log('error al modificar: ' + err);
             res.status(500).send('Error al modificar la alineacion');
         });
 });
 
+// saca el registro de la cancha
 router.post('/eliminarAlineacion/:id', (req, res) => {
     Alineacion.destroy({
         where: {
@@ -112,11 +142,11 @@ router.post('/eliminarAlineacion/:id', (req, res) => {
         }
     })
         .then(() => {
-            console.log('Sacado de la cancha');
+            console.log('sacado de la cancha');
             res.redirect('/mostrarAlineacion');
         })
         .catch((err) => {
-            console.log('Error al quitar de la cancha: ' + err);
+            console.log('error al quitar de la cancha: ' + err);
             res.status(500).send('Error al eliminar de la alineacion');
         });
 });
