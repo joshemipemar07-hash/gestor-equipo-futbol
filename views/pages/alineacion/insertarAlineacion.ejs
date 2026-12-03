@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+                <h1>Modulo de Alineacion</h1>
+                <div class="row mt-5">
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <form action="/guardarAlineacion" method="post">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>Meter Jugador a la Cancha</h2>
+                                </div>
+                                <div class="card-body">
+                                    <input type="text" class="form-control" name="slotAlineacion" id="slot_cancha"
+                                        placeholder="Posicion en cancha (ej. Portero, Extremo, DC)" required />
+                                    <br />
+                                    <select class="form-select" name="jugadorAlineacion" id="jugador_id" required>
+                                        <option value="">Selecciona un jugador</option>
+                                        <% jugadores.forEach((j)=> { %>
+                                            <option value="<%= j.id %>">#<%= j.dorsal %> - <%= j.nombre %> (<%=
+                                                            j.posicion %>)</option>
+                                            <% }); %>
+                                    </select>
+                                    <br />
+                                    <select class="form-select" name="formacionAlineacion" id="formacion_id" required>
+                                        <option value="">Selecciona una formacion</option>
+                                        <% formaciones.forEach((f)=> { %>
+                                            <option value="<%= f.id %>">
+                                                <%= f.esquema %> - <%= f.estilo_juego %>
+                                            </option>
+                                            <% }); %>
+                                    </select>
+                                </div>
+                                <div class="card-footer">
+                                    <a class="btn btn-secondary" href="/mostrarAlineacion">Cancelar</a>
+                                    <button type="submit" class="btn btn-primary">
+                                        Guardar en Cancha
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../../secciones/footer'); %>
+    </footer>
+</body>
+
+</html>

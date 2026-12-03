@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+                <h1>Modulo de Jugadores</h1>
+                <div class="row mt-5">
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <form action="/modificarJugador" method="post">
+                            <% jugador.forEach((jugador)=> { %>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h2>Modificar Jugador</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <input type="number" class="form-control" readonly="true" name="idJugador"
+                                            id="id" value="<%= jugador.id %>" placeholder="ID del Jugador" />
+                                        <br />
+                                        <input type="text" class="form-control" name="nombreJugador" id="nombre"
+                                            value="<%= jugador.nombre %>" placeholder="Nombre del Jugador" />
+                                        <br />
+                                        <input type="number" class="form-control" name="dorsalJugador" id="dorsal"
+                                            value="<%= jugador.dorsal %>" placeholder="Dorsal del Jugador" />
+                                        <br />
+                                        <select class="form-select" name="posicionJugador" id="posicion" required>
+                                            <option value="POR" <%=jugador.posicion==='POR' ? 'selected' : '' %>>POR - Portero</option>
+                                            <option value="DEF" <%=jugador.posicion==='DEF' ? 'selected' : '' %>>DEF - Defensa</option>
+                                            <option value="MED" <%=jugador.posicion==='MED' ? 'selected' : '' %>>MED - Mediocampista</option>
+                                            <option value="DEL" <%=jugador.posicion==='DEL' ? 'selected' : '' %>>DEL - Delantero</option>
+                                        </select>
+                                        <br />
+                                        <input type="number" class="form-control" name="edadJugador" id="edad"
+                                            value="<%= jugador.edad %>" placeholder="Edad del Jugador" />
+                                        <br />
+                                        <select class="form-select" name="estadoJugador" id="estado" required>
+                                            <option value="Titular" <%=jugador.estado==='Titular' ? 'selected' : '' %>>Titular</option>
+                                            <option value="Banca" <%=jugador.estado==='Banca' ? 'selected' : '' %>>Banca</option>
+                                            <option value="Lesionado" <%=jugador.estado==='Lesionado' ? 'selected' : '' %>>Lesionado</option>
+                                        </select>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a class="btn btn-secondary" href="/mostrarJugador">Cancelar</a>
+                                        <button type="submit" class="btn btn-primary">
+                                            Guardar Jugador
+                                        </button>
+                                    </div>
+                                </div>
+                                <% }); %>
+                        </form>
+                    </div>
+                </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../../secciones/footer'); %>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <%- include('../../secciones/menu'); %>
+
+    <main class="container my-4 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Formaciones</h2>
+            <a class="btn btn-success" href="/formaciones/crear">
+                Agregar formación
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Esquema</th>
+                        <th>Estilo de juego</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (formaciones.length === 0) { %>
+                        <tr>
+                            <td colspan="5">No hay formaciones registradas</td>
+                        </tr>
+                    <% } else { %>
+                        <% formaciones.forEach(function (formacion) { %>
+                            <tr>
+                                <td><%= formacion.id %></td>
+                                <td><%= formacion.esquema %></td>
+                                <td><%= formacion.estilo_juego %></td>
+                                <td><%= formacion.descripcion || '' %></td>
+                                <td>
+                                    <a href="/formaciones/editar/<%= formacion.id %>"
+                                        class="btn btn-primary btn-sm">Editar</a>
+                                    <form action="/formaciones/eliminar/<%= formacion.id %>" method="POST"
+                                        class="d-inline">
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('¿Eliminar esta formación?')">Eliminar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+    <%- include('../../secciones/footer'); %>

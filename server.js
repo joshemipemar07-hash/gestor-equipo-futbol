@@ -1,0 +1,30 @@
+const express = require('express');
+const path = require('path');
+require('dotenv').config();
+
+require('./conexion');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+const alineacionRoutes = require('./routes/alineacion-routes');
+const jugadorRoutes = require('./routes/jugador-routes');
+const formacionRoutes = require('./routes/formacion-routes');
+
+app.get('/', (req, res) => {
+    res.redirect('/mostrarAlineacion');
+});
+
+app.use('/', alineacionRoutes);
+app.use('/', jugadorRoutes);
+app.use('/formaciones', formacionRoutes);
+
+app.listen(PORT, () => {
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
+});

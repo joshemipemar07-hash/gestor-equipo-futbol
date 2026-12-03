@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+                <h1>Modulo de Alineacion</h1>
+                <div class="row mt-5">
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <form action="/modificarAlineacion" method="post">
+                            <% alineacion.forEach((item)=> { %>
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h2>Modificar Alineacion</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <input type="number" class="form-control" readonly="true" name="idAlineacion"
+                                            id="id" value="<%= item.id %>" />
+                                        <br />
+                                        <input type="text" class="form-control" name="slotAlineacion" id="slot_cancha"
+                                            value="<%= item.slot_cancha %>" placeholder="Posicion en cancha" required />
+                                        <br />
+                                        <select class="form-select" name="jugadorAlineacion" id="jugador_id" required>
+                                            <% jugadores.forEach((j)=> { %>
+                                                <option value="<%= j.id %>" <%=j.id===item.jugador_id ? 'selected' : ''
+                                                    %>>
+                                                    #<%= j.dorsal %> - <%= j.nombre %> (<%= j.posicion %>)
+                                                </option>
+                                                <% }); %>
+                                        </select>
+                                        <br />
+                                        <select class="form-select" name="formacionAlineacion" id="formacion_id"
+                                            required>
+                                            <% formaciones.forEach((f)=> { %>
+                                                <option value="<%= f.id %>" <%=f.id===item.formacion_id ? 'selected'
+                                                    : '' %>>
+                                                    <%= f.esquema %> - <%= f.estilo_juego %>
+                                                </option>
+                                                <% }); %>
+                                        </select>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a class="btn btn-secondary" href="/mostrarAlineacion">Cancelar</a>
+                                        <button type="submit" class="btn btn-primary">
+                                            Guardar Cambios
+                                        </button>
+                                    </div>
+                                </div>
+                                <% }); %>
+                        </form>
+                    </div>
+                </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../../secciones/footer'); %>
+    </footer>
+</body>
+
+</html>

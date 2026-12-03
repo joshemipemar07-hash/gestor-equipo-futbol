@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+                <h1>Modulo de Alineacion</h1>
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <a class="btn btn-primary mb-3" href="/insertarAlineacion">
+                            Meter a la cancha
+                        </a>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h2>En la cancha (<%= alineaciones.length %> / 11)</h2>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Posicion</th>
+                                            <th>Jugador</th>
+                                            <th>Formacion</th>
+                                            <th>Editar</th>
+                                            <th>Quitar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% alineaciones.forEach((item)=> { %>
+                                            <% const jug=jugadores.find(j=> j.id === item.jugador_id); %>
+                                                <% const form=formaciones.find(f=> f.id === item.formacion_id); %>
+                                                    <tr class="align-middle">
+                                                        <td>
+                                                            <%= item.id %>
+                                                        </td>
+                                                        <td>
+                                                            <%= item.slot_cancha %>
+                                                        </td>
+                                                        <td>
+                                                            <%= jug ? '#' + jug.dorsal + ' - ' + jug.nombre
+                                                                : 'Jugador #' + item.jugador_id %>
+                                                        </td>
+                                                        <td>
+                                                            <%= form ? form.esquema : 'Formacion #' + item.formacion_id
+                                                                %>
+                                                        </td>
+                                                        <td>
+                                                            <a class="btn btn-warning"
+                                                                href="/buscarAlineacion/<%= item.id %>">
+                                                                Editar
+                                                            </a>
+                                                        </td>
+                                                        <td>
+                                                            <form action="/eliminarAlineacion/<%= item.id %>"
+                                                                method="post" class="d-inline">
+                                                                <button type="submit" class="btn btn-danger">
+                                                                    Quitar
+                                                                </button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                    <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Banca y lesionados</h2>
+                            </div>
+                            <div class="card-body">
+                                <% const suplentes=jugadores.filter(j=> j.estado !== 'Titular'); %>
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Dorsal</th>
+                                                <th>Jugador</th>
+                                                <th>Posicion</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <% suplentes.forEach((s)=> { %>
+                                                <tr>
+                                                    <td>#<%= s.dorsal %>
+                                                    </td>
+                                                    <td>
+                                                        <%= s.nombre %>
+                                                    </td>
+                                                    <td>
+                                                        <%= s.posicion %>
+                                                    </td>
+                                                    <td>
+                                                        <%= s.estado %>
+                                                    </td>
+                                                </tr>
+                                                <% }); %>
+                                        </tbody>
+                                    </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../../secciones/footer'); %>
+    </footer>
+</body>
+
+</html>

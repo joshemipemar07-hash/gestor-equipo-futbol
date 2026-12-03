@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+                <h1>Modulo de Jugadores</h1>
+                <div class="row mt-5">
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <a class="btn btn-primary" href="/insertarJugador">
+                            Nuevo Jugador
+                        </a>
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Listado de Jugadores</h2>
+                            </div>
+                            <div class="card-body">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nombre</th>
+                                            <th>Dorsal</th>
+                                            <th>Posición</th>
+                                            <th>Edad</th>
+                                            <th>Estado</th>
+                                            <th>Editar</th>
+                                            <th>Eliminar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% jugadores.forEach((jugador)=> {
+                                            %>
+                                            <tr class="align-middle">
+                                                <td>
+                                                    <%= jugador.id %>
+                                                </td>
+                                                <td>
+                                                    <%= jugador.nombre %>
+                                                </td>
+                                                <td>
+                                                    <%= jugador.dorsal %>
+                                                </td>
+                                                <td>
+                                                    <%= jugador.posicion %>
+                                                </td>
+                                                <td>
+                                                    <%= jugador.edad %>
+                                                </td>
+                                                <td>
+                                                    <%= jugador.estado %>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-warning" href="/buscarJugador/<%= jugador.id %>">
+                                                        Editar
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-danger" href="/eliminarJugador/<%= jugador.id %>">
+                                                        Eliminar
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            <% }); %>
+                                                </tboody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../../secciones/footer'); %>
+    </footer>
+</body>
+
+</body>
+
+</html>

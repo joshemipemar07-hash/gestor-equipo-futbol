@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../../secciones/head'); %>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../../secciones/menu'); %>
+                <h1> Modulo de Jugadores</h1>
+                <div class="row mt-5">
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <form action="/guardarJugador" method="post">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h2>Registrar Jugador</h2>
+                                </div>
+                                <div class="card-body">
+                                    <input type="text" class="form-control" name="nombreJugador" id="nombre"
+                                        placeholder="Nombre del Jugador" required/>
+                                    <br />
+                                    <input type="number" class="form-control" name="dorsalJugador" id="dorsal"
+                                        placeholder="Dorsal del Jugador" required/>
+                                    <br />
+                                    <select class="form-select" name="posicionJugador" id="posicion" required>
+                                        <option value="">Selecciona una posición</option>
+                                        <option value="POR">POR - Portero</option>
+                                        <option value="DEF">DEF - Defensa</option>
+                                        <option value="MED">MED - Mediocampista</option>
+                                        <option value="DEL">DEL - Delantero</option>
+                                    </select>
+                                    <br />
+                                    <input type="number" class="form-control" name="edadJugador" id="edad"
+                                        placeholder="Edad del Jugador" required/>
+                                    <br />
+                                    <select class="form-select" name="estadoJugador" id="estado" required>
+                                        <option value="">Selecciona un estado</option>
+                                        <option value="Titular">Titular</option>
+                                        <option value="Banca">Banca</option>
+                                        <option value="Lesionado">Lesionado</option>
+                                    </select>
+                                </div>
+                                <div class="card-footer">
+                                    <a class="btn btn-secondary" href="/mostrarJugador">Cancelar</a>
+                                    <button type="submit" class="btn btn-primary">
+                                        Guardar Jugador
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+        </div>
+    </main>
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../../secciones/footer'); %>
+    </footer>
+</body>
+
+</html>
