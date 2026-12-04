@@ -1,36 +1,28 @@
 const express = require('express');
-const path = require('path');
 require('dotenv').config();
-
 require('./conexion');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+app.set('views', './views');
 
-// pa que cargue el css de la carpeta public
-app.use(express.static(path.join(__dirname, 'public')));
-
+app.use(express.static('public'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-const alineacionRoutes = require('./routes/alineacion-routes');
-const jugadorRoutes = require('./routes/jugador-routes');
-const formacionRoutes = require('./routes/formacion-routes');
-const cuerpoTecnicoRoutes = require('./routes/cuerpoTecnico-routes');
-
-// entra directo a la portada de inicio
+// portada
 app.get('/', (req, res) => {
     res.render('pages/index');
 });
 
-app.use('/', alineacionRoutes);
-app.use('/', jugadorRoutes);
-app.use('/formaciones', formacionRoutes);
-app.use('/', cuerpoTecnicoRoutes);
+// rutas de cada modulo
+app.use('/', require('./routes/alineacion-routes'));
+app.use('/', require('./routes/jugador-routes'));
+app.use('/formaciones', require('./routes/formacion-routes'));
+app.use('/', require('./routes/cuerpoTecnico-routes'));
 
 app.listen(PORT, () => {
-    console.log(`Servidor corriendo en http://localhost:${PORT}`);
+    console.log('Servidor corriendo en el puerto ' + PORT);
 });

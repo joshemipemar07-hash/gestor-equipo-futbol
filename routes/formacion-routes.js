@@ -1,7 +1,7 @@
 var router = require('express').Router();
 var Formacion = require('../conexion').Formacion;
 
-// mostramos la forma chaquetera de venirse y meter goles
+// mostramos la forma correcta de jugar y meter goles
 router.get('/', function (req, res) {
     Formacion.findAll({
         order: [['id', 'ASC']]
@@ -34,7 +34,7 @@ router.get('/editar/:id', function (req, res) {
         });
 });
 
-//agregamos una forma nueva de tocarse en la cancha
+//agregamos una forma nueva de poder tocar el balon en la cancha
 router.post('/agregar', function (req, res) {
     Formacion.create({
         esquema: req.body.esquema,
@@ -50,7 +50,7 @@ router.post('/agregar', function (req, res) {
         });
 });
 
-//modificamos la forma de tocarse en la cancha
+//modificamos la forma de tocar el balon en la cancha
 router.post('/editar/:id', function (req, res) {
     Formacion.update({
         esquema: req.body.esquema,
@@ -68,7 +68,7 @@ router.post('/editar/:id', function (req, res) {
         });
 });
 
-//si una forma de tocarse en la cancha no hace venirse a los rivales
+//si una forma de tocar en la cancha no hace venir a los rivales
 router.post('/eliminar/:id', function (req, res) {
     Formacion.destroy({
         where: { id: req.params.id }
