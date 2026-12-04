@@ -1,0 +1,40 @@
+.portada {
+    max-width: 720px;
+    margin: 8px auto;
+    padding: 28px 20px;
+    text-align: center;
+    background: #198754;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.portada-botones {
+    margin-top: 16px;
+}
+
+.portada-botones a {
+    margin: 4px;
+}
+
+.info-equipo {
+    max-width: 720px;
+    margin: 20px auto 30px;
+    text-align: center;
+}
+
+.cuadro-info {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fff;
+}
+
+.cuadro-integrantes {
+    border: 1px solid #b02a37 !important;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+}

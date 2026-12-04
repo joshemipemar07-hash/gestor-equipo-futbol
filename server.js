@@ -10,6 +10,9 @@ const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// pa que cargue el css de la carpeta public
+app.use(express.static(path.join(__dirname, 'public')));
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
@@ -18,8 +21,9 @@ const jugadorRoutes = require('./routes/jugador-routes');
 const formacionRoutes = require('./routes/formacion-routes');
 const cuerpoTecnicoRoutes = require('./routes/cuerpoTecnico-routes');
 
+// entra directo a la portada de inicio
 app.get('/', (req, res) => {
-    res.redirect('/mostrarAlineacion');
+    res.render('pages/index');
 });
 
 app.use('/', alineacionRoutes);

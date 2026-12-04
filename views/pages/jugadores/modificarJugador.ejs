@@ -6,9 +6,9 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100">
-    <main>
-        <div class="container">
-            <%- include('../../secciones/menu'); %>
+    <%- include('../../secciones/menu'); %>
+        <main>
+            <div class="container">
                 <h1>Modulo de Jugadores</h1>
                 <div class="row mt-5">
                     <div class="col-2"></div>
@@ -30,19 +30,26 @@
                                             value="<%= jugador.dorsal %>" placeholder="Dorsal del Jugador" />
                                         <br />
                                         <select class="form-select" name="posicionJugador" id="posicion" required>
-                                            <option value="POR" <%=jugador.posicion==='POR' ? 'selected' : '' %>>POR - Portero</option>
-                                            <option value="DEF" <%=jugador.posicion==='DEF' ? 'selected' : '' %>>DEF - Defensa</option>
-                                            <option value="MED" <%=jugador.posicion==='MED' ? 'selected' : '' %>>MED - Mediocampista</option>
-                                            <option value="DEL" <%=jugador.posicion==='DEL' ? 'selected' : '' %>>DEL - Delantero</option>
+                                            <option value="POR" <%=jugador.posicion==='POR' ? 'selected' : '' %>>POR -
+                                                Portero</option>
+                                            <option value="DEF" <%=jugador.posicion==='DEF' ? 'selected' : '' %>>DEF -
+                                                Defensa</option>
+                                            <option value="MED" <%=jugador.posicion==='MED' ? 'selected' : '' %>>MED -
+                                                Mediocampista</option>
+                                            <option value="DEL" <%=jugador.posicion==='DEL' ? 'selected' : '' %>>DEL -
+                                                Delantero</option>
                                         </select>
                                         <br />
                                         <input type="number" class="form-control" name="edadJugador" id="edad"
                                             value="<%= jugador.edad %>" placeholder="Edad del Jugador" />
                                         <br />
                                         <select class="form-select" name="estadoJugador" id="estado" required>
-                                            <option value="Titular" <%=jugador.estado==='Titular' ? 'selected' : '' %>>Titular</option>
-                                            <option value="Banca" <%=jugador.estado==='Banca' ? 'selected' : '' %>>Banca</option>
-                                            <option value="Lesionado" <%=jugador.estado==='Lesionado' ? 'selected' : '' %>>Lesionado</option>
+                                            <option value="Titular" <%=jugador.estado==='Titular' ? 'selected' : '' %>
+                                                >Titular</option>
+                                            <option value="Banca" <%=jugador.estado==='Banca' ? 'selected' : '' %>>Banca
+                                            </option>
+                                            <option value="Lesionado" <%=jugador.estado==='Lesionado' ? 'selected' : ''
+                                                %>>Lesionado</option>
                                         </select>
                                     </div>
                                     <div class="card-footer">
@@ -56,11 +63,9 @@
                         </form>
                     </div>
                 </div>
-        </div>
-    </main>
-    <footer class="footer mt-auto py-3 bg-light">
+            </div>
+        </main>
         <%- include('../../secciones/footer'); %>
-    </footer>
 </body>
 
 </html>

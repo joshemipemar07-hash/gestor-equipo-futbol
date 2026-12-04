@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../secciones/head'); %>
+        <link rel="stylesheet" href="/css/portada.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+        <main>
+            <div class="container">
+                <div class="portada">
+                    <h1>Gestor de Equipo</h1>
+                    <p>Alineacion, jugadores, formaciones y cuerpo tecnico en un solo lugar.</p>
+
+                    <div class="portada-botones">
+                        <a href="/mostrarAlineacion" class="btn btn-light">Ver alineacion</a>
+                        <a href="/mostrarJugador" class="btn btn-light">Ver jugadores</a>
+                        <a href="/formaciones" class="btn btn-light">Ver formaciones</a>
+                        <a href="/cuerpo-tecnico" class="btn btn-light">Ver cuerpotecnico</a>
+                    </div>
+                </div>
+
+                <div class="info-equipo">
+                    <div class="cuadro-info">
+                        <h2>Sobre el proyecto</h2>
+                        <p>Proyecto del 3er parcial de la UTSJR,San Juan del Rio, Queretaro.</p>
+                        <p><b>Herramientas:</b> Node.js, Express, EJS, Bootstrap y Sequelize.</p>
+                        <p><b>Base de datos y host:</b> MySQL/TiDB Cloud y servidor en Render.</p>
+                    </div>
+
+                    <div class="cuadro-integrantes">
+                        <h2>Integrantes</h2>
+                        <p>Joana</p>
+                        <p>Vanessa</p>
+                        <p>Santi</p>
+                        <p>Joshua Emiliano Perez Martinez</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+</body>
+</html>
