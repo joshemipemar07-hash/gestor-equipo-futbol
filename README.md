@@ -7,7 +7,7 @@ aplicación web del 3er parcial
 ## backend y herramientas
 - **Servidor y rutas:** node.js y express
 - **Vistas:** EJS y Bootstrap
-- **ORM y base de datos:** Sequelize conectado a MySQL/TiDB Cloud
+- **Base de datos:** Sequelize conectado a MySQL/TiDB Cloud
 
 ## Módulos principales
 - **Alineación:** consulta de cancha y banca, registro, editar y baja.
