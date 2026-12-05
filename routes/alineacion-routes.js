@@ -6,7 +6,7 @@ router.get('/alineacion', (req, res) => {
     res.redirect('/mostrarAlineacion');
 });
 
-// trae lo de la cancha, jugadores y formaciones con .then normal
+// trae lo de la cancha, jugadores y formaciones
 router.get('/mostrarAlineacion', (req, res) => {
     Alineacion.findAll()
         .then((alineaciones) => {
@@ -37,7 +37,7 @@ router.get('/mostrarAlineacion', (req, res) => {
         });
 });
 
-// carga los combos de jugadores y formaciones pa meter alguien a la cancha
+// pa meter alguien a la cancha
 router.get('/insertarAlineacion', (req, res) => {
     jugador.findAll()
         .then((jugadores) => {
